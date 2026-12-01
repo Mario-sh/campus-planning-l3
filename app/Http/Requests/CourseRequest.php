@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use App\Enums\Room;
 use App\Enums\Weekday;
+use App\Models\ClosedRoom;
 use App\Models\Course;
 use App\Models\User;
 use Closure;
@@ -87,6 +88,12 @@ class CourseRequest extends FormRequest
                     return;
                 }
 
+                if ($this->roomIsClosed()) {
+                    $validator->errors()->add('room', 'Cette salle est fermée, aucun cours ne peut y être programmé.');
+
+                    return;
+                }
+
                 if ($this->overlapsAnotherCourse()) {
                     $validator->errors()->add('starts_at', 'Ce créneau chevauche un autre cours que vous enseignez déjà.');
                 }
@@ -102,6 +109,14 @@ class CourseRequest extends FormRequest
         $course = $this->route('course');
 
         return $course instanceof Course ? $course : null;
+    }
+
+    /**
+     * Indique si la salle choisie est actuellement fermée.
+     */
+    private function roomIsClosed(): bool
+    {
+        return ClosedRoom::isClosed($this->string('room')->toString());
     }
 
     /**

@@ -71,3 +71,9 @@ La branche `draft` contient une solution de l'exercice des jours spéciaux. Cons
 ```bash
 git switch draft
 ```
+MEMBRES DU GROUPE 
+LOKOSSOU SOTON Mario
+HAZOUME GILDAS EZECKIEL
+BABADOUDOU BILL 
+KOUDORO KAMAROU DINE 
+GANMANDOUALO DESTINY

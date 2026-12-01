@@ -9,6 +9,7 @@
     if (auth()->user()->isAdmin()) {
         $links[__('Administration')] = [
             ['route' => 'admin.groups', 'label' => __('Groupes')],
+            ['route' => 'admin.closed-rooms', 'label' => __('Salles fermées')],
         ];
     }
 @endphp
